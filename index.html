@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The B's Club | Food to Nourish Your Soul – Interlaken</title>
+  <meta name="description" content="Cozy Asian-Swiss fusion café in Interlaken. Premium bubble tea, specialty coffee, homemade breakfast & waffles. Opening Month July: 50% OFF Coffee & 20% OFF Food for workers & residents. Free coffee for seniors 75+." />
+  <meta name="keywords" content="bubble tea Interlaken, coffee Interlaken, The B's Club, Bublee, Asian cafe Switzerland, Thai London Therapy" />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="The B's Club Café – Interlaken | Now Open with Special Offers" />
+  <meta property="og:description" content="Food to nourish your Soul. 50% off coffee + 20% off food this July for locals & workers. Best bubble tea & coffee in Interlaken." />
+  <meta property="og:image" content="images/hero-alps-cafe.jpg" />
+  <meta property="og:url" content="https://www.thebsclub.ch/" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: '#f0f7f4',
+              100: '#dceee6',
+              200: '#b9dccb',
+              300: '#8bc4a8',
+              400: '#5ba681',
+              500: '#3d8a66',
+              600: '#2d6e51',
+              700: '#255842',
+              800: '#1f4736',
+              900: '#1a3c2e',
+              950: '#0d2119',
+            },
+            gold: {
+              400: '#d4af37',
+              500: '#c9a227',
+              600: '#a8841f',
+            },
+            cream: '#faf7f2',
+            warm: '#f5f0e8',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    
+    /* Custom gradient overlays */
+    .hero-gradient {
+      background: linear-gradient(to bottom, rgba(13,33,25,0.55) 0%, rgba(13,33,25,0.75) 60%, rgba(13,33,25,0.92) 100%);
+    }
+    
+    /* Glass card */
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    
+    /* Soft shadow cards */
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -12px rgba(26, 60, 46, 0.25);
+    }
+    
+    /* Promo badge pulse */
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .pulse-badge { animation: pulse-soft 2.5s ease-in-out infinite; }
+    
+    /* Smooth image reveal */
+    .img-cover {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f0f7f4; }
+    ::-webkit-scrollbar-thumb { background: #3d8a66; border-radius: 4px; }
+    
+    /* Floating animation for leaves/icons */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .float { animation: float 4s ease-in-out infinite; }
+    
+    /* Section divider */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #c9a227, transparent);
+    }
+  </style>
+</head>
+<body class="bg-cream text-forest-900 antialiased">
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-forest-950/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <img src="images/logo-sm.png" alt="The B's Club" class="h-10 w-10 object-contain rounded-full bg-white/10 p-0.5" />
+          <div class="hidden sm:block">
+            <span class="font-display text-xl text-white tracking-tight group-hover:text-gold-400 transition">The B's Club</span>
+            <span class="block text-[10px] text-forest-200 tracking-widest uppercase">Interlaken</span>
+          </div>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/90">
+          <a href="#offer" class="hover:text-gold-400 transition">July Offer</a>
+          <a href="#menu" class="hover:text-gold-400 transition">Menu</a>
+          <a href="#about" class="hover:text-gold-400 transition">Our Story</a>
+          <a href="#reviews" class="hover:text-gold-400 transition">Reviews</a>
+          <a href="#partner" class="hover:text-gold-400 transition">Spa Partner</a>
+          <a href="#visit" class="hover:text-gold-400 transition">Visit Us</a>
+        </div>
+        
+        <!-- CTA -->
+        <div class="flex items-center gap-3">
+          <a href="tel:+41767742027" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-semibold text-sm transition shadow-lg shadow-gold-500/20">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            Call Now
+          </a>
+          <button id="mobile-menu-btn" class="md:hidden p-2 text-white">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-forest-950 border-t border-white/10">
+      <div class="px-4 py-4 space-y-3 text-white">
+        <a href="#offer" class="block py-2 hover:text-gold-400">July Offer</a>
+        <a href="#menu" class="block py-2 hover:text-gold-400">Menu</a>
+        <a href="#about" class="block py-2 hover:text-gold-400">Our Story</a>
+        <a href="#reviews" class="block py-2 hover:text-gold-400">Reviews</a>
+        <a href="#partner" class="block py-2 hover:text-gold-400">Spa Partner</a>
+        <a href="#visit" class="block py-2 hover:text-gold-400">Visit Us</a>
+        <a href="tel:+41767742027" class="flex items-center gap-2 py-2 text-gold-400 font-semibold">
+          <i data-lucide="phone" class="w-4 h-4"></i> +41 76 774 20 27
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 1. HERO SECTION ========== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+      <img src="images/hero-alps-cafe.jpg" alt="The B's Club café overlooking Swiss Alps and lake" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 hero-gradient"></div>
+    </div>
+    
+    <!-- Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-24 pb-16">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-white/90 text-sm font-medium mb-6 pulse-badge">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        Now Open • July Grand Opening Month
+      </div>
+      
+      <!-- Main Headline -->
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-medium leading-tight mb-4 tracking-tight">
+        Food to nourish<br>
+        <span class="italic text-gold-400">your Soul</span>
+      </h1>
+      
+      <!-- Sub -->
+      <p class="text-lg sm:text-xl text-white/85 max-w-2xl mx-auto mb-8 leading-relaxed">
+        Asian-inspired bubble tea, specialty coffee &amp; homemade comfort food<br class="hidden sm:block">
+        in the heart of Interlaken — with a view that feeds the spirit.
+      </p>
+      
+      <!-- Grand Slam Offer Card -->
+      <div class="max-w-xl mx-auto mb-10">
+        <div class="glass rounded-2xl p-6 sm:p-8 border border-gold-400/30 shadow-2xl">
+          <div class="flex items-center justify-center gap-2 mb-3">
+            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400"></i>
+            <span class="text-gold-400 font-semibold tracking-wide uppercase text-sm">Exclusive July Offer</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl text-white mb-2">
+            For Workers &amp; Residents<br>of Interlaken Area
+          </h2>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 my-6">
+            <div class="text-center">
+              <div class="text-5xl sm:text-6xl font-bold text-white">50<span class="text-3xl">%</span></div>
+              <div class="text-gold-400 font-medium text-sm mt-1">OFF COFFEE</div>
+            </div>
+            <div class="hidden sm:block w-px h-16 bg-white/20"></div>
+            <div class="text-center">
+              <div class="text-5xl sm:text-6xl font-bold text-white">20<span class="text-3xl">%</span></div>
+              <div class="text-gold-400 font-medium text-sm mt-1">OFF FOOD</div>
+            </div>
+          </div>
+          <p class="text-white/70 text-sm mb-4">+ Free Coffee or Tea for Seniors over 75 years old</p>
+          <p class="text-xs text-white/50">*Terms & conditions apply. Valid throughout July 2026.</p>
+        </div>
+      </div>
+      
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#offer" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-lg shadow-xl shadow-gold-500/30 transition transform hover:scale-105">
+          <i data-lucide="gift" class="w-5 h-5"></i>
+          Claim Your Discount
+        </a>
+        <a href="#menu" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-white/40 hover:border-white text-white font-semibold text-lg backdrop-blur-sm transition">
+          View Our Menu
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+      </div>
+      
+      <!-- Trust bar -->
+      <div class="mt-12 flex flex-wrap items-center justify-center gap-6 text-white/70 text-sm">
+        <div class="flex items-center gap-2">
+          <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+          <span><strong class="text-white">4.9</strong> on Tripadvisor</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Jungfraustrasse 46, Interlaken</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span>Open daily 8:00 – 18:00</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 animate-bounce">
+      <i data-lucide="chevron-down" class="w-8 h-8"></i>
+    </div>
+  </section>
+
+  <!-- ========== 2. PROBLEM & SOLUTION ========== -->
+  <section id="about" class="py-20 md:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left: Problem -->
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-700 text-xs font-semibold tracking-wide uppercase mb-4">The Feeling</span>
+          <h2 class="font-display text-3xl sm:text-4xl text-forest-900 mb-6 leading-snug">
+            After a long hike or a rushed morning… you deserve better than average coffee.
+          </h2>
+          <div class="space-y-4 text-forest-700 leading-relaxed">
+            <p>
+              You’ve conquered Preikestolen-level trails or just survived another busy office day in Interlaken. Your body is tired, your mind is full, and you crave something that truly refreshes — not another mediocre takeaway.
+            </p>
+            <p>
+              Tourists and locals alike share the same quiet wish: a warm, welcoming spot with drinks that taste like care, food that nourishes, and an atmosphere that lets you breathe again.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Right: Solution -->
+        <div class="relative">
+          <div class="bg-forest-50 rounded-3xl p-8 sm:p-10 border border-forest-100">
+            <div class="absolute -top-4 -left-4 w-16 h-16 rounded-2xl bg-gold-500 flex items-center justify-center shadow-lg">
+              <i data-lucide="heart" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="font-display text-2xl text-forest-900 mb-4 mt-4">Meet The B’s Club</h3>
+            <p class="text-forest-700 mb-6 leading-relaxed">
+              A cozy, creative feel-good café where Asian vibrancy meets Swiss alpine soul. We craft every bubble tea, every latte, and every homemade waffle with intention — so you leave ready for anything.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle" class="w-5 h-5 text-forest-500 mt-0.5 shrink-0"></i>
+                <span class="text-forest-800"><strong>Premium bubble tea</strong> & matcha series made with real ingredients</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle" class="w-5 h-5 text-forest-500 mt-0.5 shrink-0"></i>
+                <span class="text-forest-800"><strong>Specialty coffee</strong> — from flat whites to Spanish lattes</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle" class="w-5 h-5 text-forest-500 mt-0.5 shrink-0"></i>
+                <span class="text-forest-800"><strong>Homemade breakfast</strong>, waffles & comfort bowls</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle" class="w-5 h-5 text-forest-500 mt-0.5 shrink-0"></i>
+                <span class="text-forest-800">Outdoor seating + warm community vibe</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. MENU HIGHLIGHTS ========== -->
+  <section id="menu" class="py-20 md:py-28 bg-warm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-700 text-xs font-semibold tracking-wide uppercase mb-4">Hero Products</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-forest-900 mb-4">Menu Highlights</h2>
+        <p class="text-forest-600 max-w-2xl mx-auto">Only the crowd-pleasers that keep people coming back. Full menus available in-store &amp; for download.</p>
+      </div>
+      
+      <!-- Signature Drinks Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-forest-100">
+          <div class="aspect-[4/5] overflow-hidden bg-forest-50">
+            <img src="images/brown-sugar-milk-tea.jpg" alt="Brown Sugar Milk Tea" class="img-cover hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold text-forest-900">Brown Sugar Milk Tea</h3>
+              <span class="text-gold-600 font-bold">7.90</span>
+            </div>
+            <p class="text-sm text-forest-600">Smooth Assam tea with fresh milk, brown sugar & chewy tapioca. Our #1 bestseller.</p>
+            <div class="mt-3 flex items-center gap-1 text-xs text-forest-500">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-gold-400 text-gold-400"></i>
+              <span>Best Seller</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-forest-100">
+          <div class="aspect-[4/5] overflow-hidden bg-forest-50">
+            <img src="images/matcha-latte.jpg" alt="Matcha Latte" class="img-cover hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold text-forest-900">Matcha Latte</h3>
+              <span class="text-gold-600 font-bold">8.90</span>
+            </div>
+            <p class="text-sm text-forest-600">Premium ceremonial-grade matcha blended with creamy milk. Smooth, earthy & energizing.</p>
+            <div class="mt-3 flex items-center gap-1 text-xs text-forest-500">
+              <i data-lucide="leaf" class="w-3.5 h-3.5 text-forest-500"></i>
+              <span>Matcha Series</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-forest-100">
+          <div class="aspect-[4/5] overflow-hidden bg-forest-50">
+            <img src="images/signature-latte.jpg" alt="Signature Latte" class="img-cover hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold text-forest-900">Signature Latte</h3>
+              <span class="text-gold-600 font-bold">4.90</span>
+            </div>
+            <p class="text-sm text-forest-600">The B’s Club special — silky espresso with perfectly steamed milk. Our house pride.</p>
+            <div class="mt-3 flex items-center gap-1 text-xs text-forest-500">
+              <i data-lucide="coffee" class="w-3.5 h-3.5 text-forest-500"></i>
+              <span>Coffee Bar</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-forest-100">
+          <div class="aspect-[4/5] overflow-hidden bg-forest-50">
+            <img src="images/strawberry-waffle.jpg" alt="Strawberry Waffle" class="img-cover hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold text-forest-900">Strawberry Waffle</h3>
+              <span class="text-gold-600 font-bold">from 9.90</span>
+            </div>
+            <p class="text-sm text-forest-600">Golden Belgian waffle with fresh berries, cream & chocolate. Perfect after hiking.</p>
+            <div class="mt-3 flex items-center gap-1 text-xs text-forest-500">
+              <i data-lucide="utensils" class="w-3.5 h-3.5 text-forest-500"></i>
+              <span>Comfort Food</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Full Menu Downloads -->
+      <div class="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-forest-100">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 class="font-display text-2xl text-forest-900 mb-2">Full Menus</h3>
+            <p class="text-forest-600">Browse our complete drink &amp; food selection. All prices in CHF.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="images/drink-menu-1.jpg" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-medium text-sm transition">
+              <i data-lucide="cup-soda" class="w-4 h-4"></i>
+              Bubble Tea Menu
+            </a>
+            <a href="images/matcha-menu.jpg" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest-600 hover:bg-forest-500 text-white font-medium text-sm transition">
+              <i data-lucide="leaf" class="w-4 h-4"></i>
+              Matcha Series
+            </a>
+            <a href="images/coffee-menu.jpg" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-medium text-sm transition">
+              <i data-lucide="coffee" class="w-4 h-4"></i>
+              Coffee & Tea
+            </a>
+          </div>
+        </div>
+        
+        <!-- Mini menu preview images -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="images/drink-menu-1.jpg" target="_blank" class="block rounded-xl overflow-hidden border border-forest-100 hover:border-forest-300 transition group">
+            <img src="images/drink-menu-1.jpg" alt="Bubble Tea Menu page 1" class="w-full h-40 object-cover object-top group-hover:scale-105 transition duration-500" />
+          </a>
+          <a href="images/drink-menu-2.jpg" target="_blank" class="block rounded-xl overflow-hidden border border-forest-100 hover:border-forest-300 transition group">
+            <img src="images/drink-menu-2.jpg" alt="Bubble Tea Menu page 2" class="w-full h-40 object-cover object-top group-hover:scale-105 transition duration-500" />
+          </a>
+          <a href="images/coffee-menu.jpg" target="_blank" class="block rounded-xl overflow-hidden border border-forest-100 hover:border-forest-300 transition group">
+            <img src="images/coffee-menu.jpg" alt="Coffee Menu" class="w-full h-40 object-cover object-top group-hover:scale-105 transition duration-500" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OFFER DETAIL ========== -->
+  <section id="offer" class="py-20 md:py-24 bg-forest-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <img src="images/promo-july.jpg" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 text-sm font-semibold mb-6">
+        <i data-lucide="calendar" class="w-4 h-4"></i>
+        Opening Month Special • July 2026
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl md:text-5xl mb-6">Exclusive Offers for<br>Workers &amp; Residents</h2>
+      <p class="text-lg text-white/80 max-w-2xl mx-auto mb-10">
+        We’re opening our doors wider for the people who make Interlaken home. Show any work ID, residency proof, or just tell us you live/work here.
+      </p>
+      
+      <div class="grid sm:grid-cols-3 gap-6 mb-12">
+        <div class="glass rounded-2xl p-6">
+          <div class="text-4xl font-bold text-gold-400 mb-2">50%</div>
+          <div class="font-semibold mb-1">OFF Coffee</div>
+          <p class="text-sm text-white/70">All hot & iced coffee drinks</p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="text-4xl font-bold text-gold-400 mb-2">20%</div>
+          <div class="font-semibold mb-1">OFF Food</div>
+          <p class="text-sm text-white/70">Breakfast, waffles, bowls & more</p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="text-4xl font-bold text-gold-400 mb-2">FREE</div>
+          <div class="font-semibold mb-1">Coffee / Tea</div>
+          <p class="text-sm text-white/70">For seniors over 75 years old</p>
+        </div>
+      </div>
+      
+      <a href="tel:+41767742027" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-lg transition shadow-lg">
+        <i data-lucide="phone" class="w-5 h-5"></i>
+        Call to Reserve or Ask
+      </a>
+      <p class="mt-4 text-sm text-white/50">Or simply walk in and mention “July Offer”</p>
+    </div>
+  </section>
+
+  <!-- ========== 4. SOCIAL PROOF ========== -->
+  <section id="reviews" class="py-20 md:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-700 text-xs font-semibold tracking-wide uppercase mb-4">Loved by Locals & Travelers</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-forest-900 mb-4">What People Say</h2>
+        <div class="flex items-center justify-center gap-2 text-forest-600">
+          <div class="flex">
+            <i data-lucide="star" class="w-5 h-5 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-gold-400 text-gold-400"></i>
+          </div>
+          <span class="font-semibold text-forest-900">4.9 / 5</span>
+          <span class="text-forest-500">on Tripadvisor</span>
+        </div>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div class="bg-forest-50 rounded-2xl p-6 border border-forest-100">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+          </div>
+          <p class="text-forest-800 mb-4 leading-relaxed">“The bubble tea was amazing—refreshing, perfectly sweet, and the pearls had the ideal chewy texture. The owner is extremely nice, accommodating and always smiling!”</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-200 flex items-center justify-center text-forest-700 font-bold">A</div>
+            <div>
+              <div class="font-semibold text-forest-900 text-sm">Ankita S.</div>
+              <div class="text-xs text-forest-500">Google Review</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 2 -->
+        <div class="bg-forest-50 rounded-2xl p-6 border border-forest-100">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+          </div>
+          <p class="text-forest-800 mb-4 leading-relaxed">“Must visit! I stayed in Interlaken for 4 days and tried their teas every day — mind-blowing, authentic taste and reasonably priced. Also tried their waffle… yummy!! Will sure come back.”</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-200 flex items-center justify-center text-forest-700 font-bold">T</div>
+            <div>
+              <div class="font-semibold text-forest-900 text-sm">Traveler</div>
+              <div class="text-xs text-forest-500">Tripadvisor</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 3 -->
+        <div class="bg-forest-50 rounded-2xl p-6 border border-forest-100">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+          </div>
+          <p class="text-forest-800 mb-4 leading-relaxed">“The best bubble tea I’ve ever had. My favourite is Brown Sugar Milk Tea and Matcha Milk Tea!! Very nice and friendly service. Highly recommend everyone to come try Bublee Tea!”</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-200 flex items-center justify-center text-forest-700 font-bold">J</div>
+            <div>
+              <div class="font-semibold text-forest-900 text-sm">Jennylynn B.</div>
+              <div class="text-xs text-forest-500">Google Review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-10 text-center">
+        <a href="https://www.tripadvisor.com/Restaurant_Review-g188081-d25277432-Reviews-Bublee_Tea_Interlaken-Interlaken_Bernese_Oberland_Canton_of_Bern.html" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-forest-700 hover:text-forest-900 font-medium">
+          Read more reviews on Tripadvisor
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. SYNERGY & PARTNERS ========== -->
+  <section id="partner" class="py-20 md:py-28 bg-forest-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-forest-200 text-forest-800 text-xs font-semibold tracking-wide uppercase mb-4">Elevate Your Experience</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-forest-900 mb-4">Complete the Circle of Care</h2>
+        <p class="text-forest-600 max-w-2xl mx-auto">Pair the perfect drink with deep restoration. We’re proud partners with the most famous boutique Thai Spa in Interlaken.</p>
+      </div>
+      
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-forest-100">
+        <div class="grid md:grid-cols-2">
+          <div class="p-8 md:p-12 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2 text-forest-600 text-sm font-medium mb-4">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Exclusive Partnership
+            </div>
+            <h3 class="font-display text-3xl text-forest-900 mb-4">Thai London Therapy</h3>
+            <p class="text-forest-700 mb-6 leading-relaxed">
+              15-year heritage brand with locations in Interlaken, Marrakesh & London. Authentic Thai massage, myofascial work and pure relaxation just steps away. After your hike or a long day, come for a bubble tea… stay for a 60- or 90-minute reset.
+            </p>
+            <ul class="space-y-2 mb-8 text-forest-700">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-forest-500"></i> Solo & Couples massage packages</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-forest-500"></i> 30–120 min sessions</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-forest-500"></i> Same street energy — easy to combine</li>
+            </ul>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://www.thailondontherapy.ch/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-white font-semibold transition">
+                Visit Thai London Therapy
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+              <a href="https://www.thailondontherapy.ch/book-online" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-forest-300 hover:border-forest-500 text-forest-800 font-medium transition">
+                Book Massage
+              </a>
+            </div>
+          </div>
+          <div class="bg-forest-900 p-8 md:p-12 flex flex-col justify-center text-white">
+            <h4 class="font-display text-2xl mb-4">Suggested Combo</h4>
+            <p class="text-white/80 mb-6">“Hike → Bubble Tea → Thai Massage” is the ultimate Interlaken recovery sequence.</p>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/10">
+                <div class="w-12 h-12 rounded-full bg-gold-500/20 flex items-center justify-center">
+                  <i data-lucide="cup-soda" class="w-6 h-6 text-gold-400"></i>
+                </div>
+                <div>
+                  <div class="font-semibold">Matcha or Brown Sugar Milk Tea</div>
+                  <div class="text-sm text-white/60">At The B’s Club</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-center text-white/40">
+                <i data-lucide="arrow-down" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/10">
+                <div class="w-12 h-12 rounded-full bg-gold-500/20 flex items-center justify-center">
+                  <i data-lucide="hand" class="w-6 h-6 text-gold-400"></i>
+                </div>
+                <div>
+                  <div class="font-semibold">60–90 min Thai Massage</div>
+                  <div class="text-sm text-white/60">At Thai London Therapy</div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-6 text-sm text-white/50">Mention The B’s Club when booking for a warm welcome.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. LOCATION & FOOTER ========== -->
+  <section id="visit" class="py-20 md:py-28 bg-forest-950 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-semibold tracking-wide uppercase mb-4">Find Us</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl mb-4">Come Say Hello</h2>
+        <p class="text-white/70 max-w-xl mx-auto">We’re right in the centre of Interlaken — easy walking distance from the train station and main attractions.</p>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-10 items-start">
+        <!-- Info Card -->
+        <div class="space-y-8">
+          <div class="bg-white/5 rounded-2xl p-6 sm:p-8 border border-white/10">
+            <h3 class="font-display text-2xl mb-6">The B’s Club</h3>
+            
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                  <div class="font-semibold">Address</div>
+                  <div class="text-white/80">Jungfraustrasse 46<br>3800 Interlaken, Switzerland</div>
+                </div>
+              </div>
+              
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                  <div class="font-semibold">Opening Hours</div>
+                  <div class="text-white/80">Every day: 08:00 – 18:00</div>
+                </div>
+              </div>
+              
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5 text-gold-400"></i>
+                </div>
+                <div>
+                  <div class="font-semibold">Contact</div>
+                  <a href="tel:+41767742027" class="text-gold-400 hover:underline">+41 76 774 20 27</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="https://maps.google.com/?q=Jungfraustrasse+46,+3800+Interlaken" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold transition">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+                Get Directions
+              </a>
+              <a href="https://www.thebsclub.ch/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/30 hover:border-white text-white font-medium transition">
+                Official Website
+              </a>
+            </div>
+          </div>
+          
+          <!-- Social -->
+          <div class="flex items-center gap-4">
+            <span class="text-white/60 text-sm">Follow us:</span>
+            <a href="https://www.facebook.com/profile.php?id=100071619350267" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Facebook">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="https://www.instagram.com/thebsclub25/" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="https://wanderlog.com/place/details/7774747/bublee-interlaken" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Wanderlog">
+              <i data-lucide="map" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Map Embed -->
+        <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10 h-[400px] lg:h-full min-h-[400px]">
+          <iframe 
+            src="https://maps.google.com/maps?q=Jungfraustrasse+46,+3800+Interlaken,+Switzerland&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+            title="The B's Club location map">
+          </iframe>
+        </div>
+      </div>
+      
+      <!-- Final CTA Banner -->
+      <div class="mt-16 text-center bg-gradient-to-r from-forest-800 to-forest-900 rounded-3xl p-8 sm:p-12 border border-gold-500/20">
+        <h3 class="font-display text-2xl sm:text-3xl mb-3">Ready to nourish your soul?</h3>
+        <p class="text-white/70 mb-6 max-w-lg mx-auto">Walk in today, claim your July discount, and taste why people keep coming back.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="tel:+41767742027" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-lg transition">
+            Call +41 76 774 20 27
+          </a>
+          <a href="https://maps.google.com/?q=Jungfraustrasse+46,+3800+Interlaken" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-gold-400/50 hover:border-gold-400 text-gold-400 font-semibold transition">
+            Open in Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-forest-950 border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <img src="images/logo-sm.png" alt="The B's Club" class="h-10 w-10 object-contain rounded-full bg-white/10 p-0.5" />
+          <div>
+            <div class="font-display text-white text-lg">The B’s Club</div>
+            <div class="text-xs text-white/50">Food to nourish your Soul</div>
+          </div>
+        </div>
+        
+        <div class="text-center md:text-right text-sm text-white/50">
+          <p>© 2026 The B’s Club · Interlaken, Switzerland</p>
+          <p class="mt-1">In partnership with Thai London Therapy</p>
+        </div>
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-white/5 flex flex-wrap justify-center gap-6 text-xs text-white/40">
+        <a href="https://www.thebsclub.ch/" class="hover:text-white/70 transition">thebsclub.ch</a>
+        <a href="https://www.facebook.com/profile.php?id=100071619350267" class="hover:text-white/70 transition">Facebook</a>
+        <a href="https://www.instagram.com/thebsclub25/" class="hover:text-white/70 transition">Instagram</a>
+        <a href="https://wanderlog.com/place/details/7774747/bublee-interlaken" class="hover:text-white/70 transition">Wanderlog</a>
+        <a href="https://www.thailondontherapy.ch/" class="hover:text-white/70 transition">Thai London Therapy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Lucide icons
+    lucide.createIcons();
+    
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Close mobile menu on link click
+    mobileMenu?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+    
+    // Navbar background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-forest-950/95', 'shadow-lg');
+      } else {
+        navbar.classList.remove('shadow-lg');
+      }
+    });
+    
+    // Smooth scroll for anchor links (already in CSS, but ensure)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href.length > 1) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
